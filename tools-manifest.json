@@ -45,14 +45,6 @@
       "requiredPermission": null,
       "isDefault": false,
       "autoStart": false
-    },
-    {
-      "tag": "TTDS",
-      "title": "DARKO JE SUPER",
-      "typeName": "CorelDockerPlugin.Modules.DarkoJeSuperView, TintorModules",
-      "requiredPermission": null,
-      "isDefault": false,
-      "autoStart": false
     }
   ],
   "tools": [
