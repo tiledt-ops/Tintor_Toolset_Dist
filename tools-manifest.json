@@ -1,0 +1,157 @@
+{
+  "manifestVersion": "1",
+  "updatedAt": "2026-12-21T12:00:00Z",
+  "modules": [
+    {
+      "tag": "TTAG",
+      "title": "Agent",
+      "typeName": "CorelDockerPlugin.Modules.AgentView, TintorModules",
+      "requiredPermission": "TTAG",
+      "isDefault": true,
+      "autoStart": true
+    },
+    {
+      "tag": "TTVR",
+      "title": "Vrećice",
+      "typeName": "CorelDockerPlugin.Modules.VreciceView, TintorModules",
+      "requiredPermission": "TTVR",
+      "isDefault": true
+    },
+    {
+      "tag": "TTDE",
+      "title": "Deklaracije",
+      "typeName": "CorelDockerPlugin.Modules.DeklaracijeView, TintorModules",
+      "requiredPermission": "TTDE",
+      "isDefault": true
+    },
+    {
+      "tag": "TTCC",
+      "title": "Camm and Cut",
+      "typeName": "CorelDockerPlugin.Modules.CammAndCutView, TintorModules",
+      "requiredPermission": "TTCC",
+      "isDefault": true
+    },
+    {
+      "tag": "TTNOVI",
+      "title": "Novi Alat",
+      "typeName": "CorelDockerPlugin.Modules.DeklaracijeView, TintorModules",
+      "requiredPermission": "TTNOVI",
+      "isDefault": false
+    },
+    {
+      "tag": "KODOVI",
+      "title": "KODOVI",
+      "typeName": "CorelDockerPlugin.Modules.KODOVIView, TintorModules",
+      "requiredPermission": null,
+      "isDefault": false,
+      "autoStart": false
+    },
+    {
+      "tag": "TTDS",
+      "title": "DARKO JE SUPER",
+      "typeName": "CorelDockerPlugin.Modules.DarkoJeSuperView, TintorModules",
+      "requiredPermission": null,
+      "isDefault": false,
+      "autoStart": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_document_info",
+      "description": "Read CorelDRAW state: open documents, active document, pages, layers, selection. Read-only.",
+      "moduleTag": "TTAG",
+      "requiredPermission": null,
+      "inputSchema": { "type": "object", "properties": {}, "required": [] },
+      "required": [],
+      "requiresApproval": false
+    },
+    {
+      "name": "list_shapes",
+      "description": "List shapes on active page or selection with static_id, type, name, position, size. Read-only.",
+      "moduleTag": "TTAG",
+      "requiredPermission": null,
+      "inputSchema": { "type": "object", "properties": {}, "required": [] },
+      "required": [],
+      "requiresApproval": false
+    },
+    {
+      "name": "run_csharp",
+      "description": "Run C# code inside CorelDRAW through COM API. Requires user confirmation before execution.",
+      "moduleTag": "TTAG",
+      "requiredPermission": "TTAG",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string", "description": "Short description of what the code will do, in user's language" },
+          "code": { "type": "string", "description": "C# method body: static object Run(Application app, Action<string> print)" }
+        },
+        "required": ["description", "code"]
+      },
+      "required": ["description", "code"],
+      "requiresApproval": true
+    },
+    {
+      "name": "get_user_access",
+      "description": "Get current auth status: which tools/modules the logged-in user can see, plus email, name, active status and access tags. Read-only.",
+      "moduleTag": "TTAG",
+      "requiredPermission": null,
+      "inputSchema": { "type": "object", "properties": {}, "required": [] },
+      "required": [],
+      "requiresApproval": false
+    },
+    {
+      "name": "create_document",
+      "description": "Create a new blank CorelDRAW document. Requires user confirmation.",
+      "moduleTag": "TTAG",
+      "requiredPermission": "TTAG",
+      "inputSchema": { "type": "object", "properties": {}, "required": [] },
+      "required": [],
+      "requiresApproval": true
+    },
+    {
+      "name": "add_pages",
+      "description": "Add blank pages to the active document. Count between 1 and 100. Requires user confirmation.",
+      "moduleTag": "TTAG",
+      "requiredPermission": "TTAG",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": { "type": "integer", "description": "Number of pages to add (1-100)" }
+        },
+        "required": ["count"]
+      },
+      "required": ["count"],
+      "requiresApproval": true
+    },
+    {
+      "name": "delete_page",
+      "description": "Delete one page from the active document by 1-based page_index. Requires user confirmation.",
+      "moduleTag": "TTAG",
+      "requiredPermission": "TTAG",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_index": { "type": "integer", "description": "1-based index of the page to delete" }
+        },
+        "required": ["page_index"]
+      },
+      "required": ["page_index"],
+      "requiresApproval": true
+    },
+    {
+      "name": "novi_alat_primer",
+      "description": "Primer novog alata koji se dodaje kroz JSON manifest bez promjene C# koda. Pokazi poruku u chatu.",
+      "moduleTag": "TTNOVI",
+      "requiredPermission": "TTNOVI",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "poruka": { "type": "string", "description": "Poruka za prikaz u chatu" }
+        },
+        "required": ["poruka"]
+      },
+      "required": ["poruka"],
+      "requiresApproval": false
+    }
+  ]
+}
