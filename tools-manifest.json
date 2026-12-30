@@ -37,14 +37,6 @@
       "typeName": "CorelDockerPlugin.Modules.DeklaracijeView, TintorModules",
       "requiredPermission": "TTNOVI",
       "isDefault": false
-    },
-    {
-      "tag": "KODOVI",
-      "title": "KODOVI",
-      "typeName": "CorelDockerPlugin.Modules.KODOVIView, TintorModules",
-      "requiredPermission": null,
-      "isDefault": false,
-      "autoStart": false
     }
   ],
   "tools": [
